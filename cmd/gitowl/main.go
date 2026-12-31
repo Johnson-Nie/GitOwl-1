@@ -137,7 +137,10 @@ func main() {
 			}),
 		})
 		post = func(fn func()) { win.Update(fn) }
-		win.OnClosed(mygo.App.Quit)
+		win.OnClosed(func() {
+			u.Shutdown()
+			mygo.App.Quit()
+		})
 		// Returning to the window shows changes made outside GitOwl.
 		win.OnFocus(u.Refresh)
 		win.Show()

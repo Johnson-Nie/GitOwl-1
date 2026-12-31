@@ -8179,6 +8179,16 @@ func (msgs Messages) TerminalHide() string {
 	return Catalog.Format(msgs.locale, "terminalHide", nil)
 }
 
+// TerminalEmpty says "No terminal in this worktree."
+// in the language the app shows.
+func TerminalEmpty() string { return In(i18n.Locale()).TerminalEmpty() }
+
+// TerminalEmpty says "No terminal in this worktree."
+// in the language of msgs.
+func (msgs Messages) TerminalEmpty() string {
+	return Catalog.Format(msgs.locale, "terminalEmpty", nil)
+}
+
 // NavCollapse says "Collapse navigation"
 // in the language the app shows.
 func NavCollapse() string { return In(i18n.Locale()).NavCollapse() }

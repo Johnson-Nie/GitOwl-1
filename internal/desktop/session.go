@@ -33,7 +33,9 @@ func (u *UI) OpenPath(path string) {
 
 // switchTo makes repo the one the window shows. The previous worktree's
 // words and position are kept for a later return; its work in flight is
-// dropped. What was kept for repo applies to its state as just read.
+// dropped. Its terminals keep running in the background, and the terminal
+// panel switches to the ones started in repo. What was kept for repo
+// applies to its state as just read.
 func (u *UI) switchTo(repo *workflow.Repository, snap workflow.Snapshot) {
 	sameRepo := u.repo != nil && u.repo.Common() == repo.Common()
 	u.saveSession()
@@ -44,6 +46,7 @@ func (u *UI) switchTo(repo *workflow.Repository, snap workflow.Snapshot) {
 		u.resetChromeNav()
 	}
 	u.repo, u.notice, u.loading = repo, nil, 0
+	u.term.showWorktree(repo.Root())
 	u.resetRepositoryState()
 	u.setSnapshot(snap)
 	u.restoreSession(repo.Root())
@@ -61,7 +64,6 @@ func (u *UI) switchTo(repo *workflow.Repository, snap workflow.Snapshot) {
 // resetRepositoryState clears per-repository UI state. Later features add
 // their own state here.
 func (u *UI) resetRepositoryState() {
-	u.term.closePanel()
 	u.editorPane = editorPane{}
 	u.resetWorkingTree()
 	u.cm = composer{}
