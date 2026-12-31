@@ -570,6 +570,8 @@
   "menuView": "显示",
   "menuRepository": "仓库",
   "menuViewDiff": "查看差异",
+  "menuCopyPath": "复制相对路径",
+  "menuCopyName": "复制文件名",
   "discardAction": "丢弃未暂存的修改…",
   "discardAll": "全部丢弃",
   "discardTitle": "丢弃 {name} 未暂存的修改？",
