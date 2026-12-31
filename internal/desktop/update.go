@@ -16,6 +16,8 @@ const (
 	defaultReleaseWebURL = "https://github.com/S0z1e/GitOwl/releases/latest"
 )
 
+var releaseWebURL = defaultReleaseWebURL
+
 type updateState struct {
 	checking  bool
 	checked   bool
@@ -141,6 +143,12 @@ func fetchLatestRelease(endpoint, version string) (githubRelease, error) {
 		return githubRelease{}, err
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusForbidden || resp.StatusCode == http.StatusTooManyRequests {
+		if rel, fbErr := fetchLatestReleaseFromWebRedirect(releaseWebURL, ua); fbErr == nil {
+			return rel, nil
+		}
+		return githubRelease{}, fmt.Errorf("HTTP %d (rate limit exceeded)", resp.StatusCode)
+	}
 	if resp.StatusCode != http.StatusOK {
 		return githubRelease{}, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
@@ -149,6 +157,52 @@ func fetchLatestRelease(endpoint, version string) (githubRelease, error) {
 		return githubRelease{}, err
 	}
 	return rel, nil
+}
+
+// fetchLatestReleaseFromWebRedirect resolves the latest release tag by inspecting the
+// redirect Location of the GitHub web releases/latest URL, avoiding REST API rate limits.
+func fetchLatestReleaseFromWebRedirect(webURL, ua string) (githubRelease, error) {
+	req, err := http.NewRequest(http.MethodHead, webURL, nil)
+	if err != nil {
+		return githubRelease{}, err
+	}
+	req.Header.Set("User-Agent", ua)
+
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+		CheckRedirect: func(_ *http.Request, _ []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return githubRelease{}, err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode < 300 || resp.StatusCode >= 400 {
+		return githubRelease{}, fmt.Errorf("unexpected redirect status %d", resp.StatusCode)
+	}
+	loc := strings.TrimSpace(resp.Header.Get("Location"))
+	if loc == "" {
+		return githubRelease{}, fmt.Errorf("missing redirect location")
+	}
+	const marker = "/releases/tag/"
+	idx := strings.LastIndex(loc, marker)
+	if idx < 0 {
+		return githubRelease{}, fmt.Errorf("unexpected redirect location %q", loc)
+	}
+	tag := loc[idx+len(marker):]
+	if q := strings.IndexAny(tag, "?#/"); q >= 0 {
+		tag = tag[:q]
+	}
+	if tag == "" {
+		return githubRelease{}, fmt.Errorf("empty release tag")
+	}
+	return githubRelease{
+		TagName: tag,
+		HTMLURL: loc,
+	}, nil
 }
 
 func (u *UI) aboutUpdateControls(c *ui.Context, tk kitTokens) {

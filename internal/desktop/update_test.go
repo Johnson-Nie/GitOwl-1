@@ -46,3 +46,31 @@ func TestFetchLatestRelease(t *testing.T) {
 		t.Fatalf("unexpected release: %+v", rel)
 	}
 }
+
+func TestFetchLatestReleaseRateLimitFallback(t *testing.T) {
+	apiSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+	}))
+	defer apiSrv.Close()
+
+	webSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Location", "https://github.com/S0z1e/GitOwl/releases/tag/v1.0.4")
+		w.WriteHeader(http.StatusFound)
+	}))
+	defer webSrv.Close()
+
+	orig := releaseWebURL
+	releaseWebURL = webSrv.URL
+	defer func() { releaseWebURL = orig }()
+
+	rel, err := fetchLatestRelease(apiSrv.URL, "1.0.3")
+	if err != nil {
+		t.Fatalf("fetchLatestRelease fallback: %v", err)
+	}
+	if rel.TagName != "v1.0.4" {
+		t.Fatalf("TagName = %q, want v1.0.4", rel.TagName)
+	}
+	if rel.HTMLURL != "https://github.com/S0z1e/GitOwl/releases/tag/v1.0.4" {
+		t.Fatalf("HTMLURL = %q", rel.HTMLURL)
+	}
+}
