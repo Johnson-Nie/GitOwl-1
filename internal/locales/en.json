@@ -578,6 +578,7 @@
   "menuView": "View",
   "menuRepository": "Repository",
   "discardAction": "Discard Unstaged Changes…",
+  "discardAll": "Discard All",
   "discardTitle": "Discard unstaged changes to {name}?",
   "discardFile": "File",
   "discardBody": "The file goes back to its staged version, which is the last commit's when nothing of it is staged. Its unstaged edits are lost.",

@@ -555,11 +555,11 @@ func (msgs Messages) ConflictTitle() string {
 	return Catalog.Format(msgs.locale, "conflictTitle", nil)
 }
 
-// ConflictBody says "This file has merge conflicts. Resolving conflicts is not part of GitOwl yet; resolve them with Git or your editor."
+// ConflictBody says "This file has merge conflicts. Edit it to remove the conflict markers, then mark it resolved."
 // in the language the app shows.
 func ConflictBody() string { return In(i18n.Locale()).ConflictBody() }
 
-// ConflictBody says "This file has merge conflicts. Resolving conflicts is not part of GitOwl yet; resolve them with Git or your editor."
+// ConflictBody says "This file has merge conflicts. Edit it to remove the conflict markers, then mark it resolved."
 // in the language of msgs.
 func (msgs Messages) ConflictBody() string {
 	return Catalog.Format(msgs.locale, "conflictBody", nil)
@@ -1943,6 +1943,18 @@ func DeleteBranchBody() string { return In(i18n.Locale()).DeleteBranchBody() }
 // in the language of msgs.
 func (msgs Messages) DeleteBranchBody() string {
 	return Catalog.Format(msgs.locale, "deleteBranchBody", nil)
+}
+
+// DeleteBranchWithWorktree says "Also remove linked worktree ({path})"
+// in the language the app shows.
+func DeleteBranchWithWorktree(path string) string {
+	return In(i18n.Locale()).DeleteBranchWithWorktree(path)
+}
+
+// DeleteBranchWithWorktree says "Also remove linked worktree ({path})"
+// in the language of msgs.
+func (msgs Messages) DeleteBranchWithWorktree(path string) string {
+	return Catalog.Format(msgs.locale, "deleteBranchWithWorktree", map[string]any{"path": path})
 }
 
 // DeleteTagTitle says "Delete tag {tag}?"
@@ -5789,6 +5801,16 @@ func (msgs Messages) DiscardAction() string {
 	return Catalog.Format(msgs.locale, "discardAction", nil)
 }
 
+// DiscardAll says "Discard All"
+// in the language the app shows.
+func DiscardAll() string { return In(i18n.Locale()).DiscardAll() }
+
+// DiscardAll says "Discard All"
+// in the language of msgs.
+func (msgs Messages) DiscardAll() string {
+	return Catalog.Format(msgs.locale, "discardAll", nil)
+}
+
 // DiscardTitle says "Discard unstaged changes to {name}?"
 // in the language the app shows.
 func DiscardTitle(name string) string { return In(i18n.Locale()).DiscardTitle(name) }
@@ -8305,4 +8327,602 @@ func BubbleMessageLabel() string { return In(i18n.Locale()).BubbleMessageLabel()
 // in the language of msgs.
 func (msgs Messages) BubbleMessageLabel() string {
 	return Catalog.Format(msgs.locale, "bubbleMessageLabel", nil)
+}
+
+// UpdateCheck says "Check for Updates"
+// in the language the app shows.
+func UpdateCheck() string { return In(i18n.Locale()).UpdateCheck() }
+
+// UpdateCheck says "Check for Updates"
+// in the language of msgs.
+func (msgs Messages) UpdateCheck() string {
+	return Catalog.Format(msgs.locale, "updateCheck", nil)
+}
+
+// UpdateChecking says "Checking for Updates…"
+// in the language the app shows.
+func UpdateChecking() string { return In(i18n.Locale()).UpdateChecking() }
+
+// UpdateChecking says "Checking for Updates…"
+// in the language of msgs.
+func (msgs Messages) UpdateChecking() string {
+	return Catalog.Format(msgs.locale, "updateChecking", nil)
+}
+
+// UpdateAvailable says "Update available: v{version}"
+// in the language the app shows.
+func UpdateAvailable(version string) string { return In(i18n.Locale()).UpdateAvailable(version) }
+
+// UpdateAvailable says "Update available: v{version}"
+// in the language of msgs.
+func (msgs Messages) UpdateAvailable(version string) string {
+	return Catalog.Format(msgs.locale, "updateAvailable", map[string]any{"version": version})
+}
+
+// UpdateOpenRelease says "Open Release"
+// in the language the app shows.
+func UpdateOpenRelease() string { return In(i18n.Locale()).UpdateOpenRelease() }
+
+// UpdateOpenRelease says "Open Release"
+// in the language of msgs.
+func (msgs Messages) UpdateOpenRelease() string {
+	return Catalog.Format(msgs.locale, "updateOpenRelease", nil)
+}
+
+// UpdateUpToDate says "You're up to date."
+// in the language the app shows.
+func UpdateUpToDate() string { return In(i18n.Locale()).UpdateUpToDate() }
+
+// UpdateUpToDate says "You're up to date."
+// in the language of msgs.
+func (msgs Messages) UpdateUpToDate() string {
+	return Catalog.Format(msgs.locale, "updateUpToDate", nil)
+}
+
+// UpdateCheckFailed says "Update check failed: {error}"
+// in the language the app shows.
+func UpdateCheckFailed(error string) string { return In(i18n.Locale()).UpdateCheckFailed(error) }
+
+// UpdateCheckFailed says "Update check failed: {error}"
+// in the language of msgs.
+func (msgs Messages) UpdateCheckFailed(error string) string {
+	return Catalog.Format(msgs.locale, "updateCheckFailed", map[string]any{"error": error})
+}
+
+// TagMessage says "Message (optional)"
+// in the language the app shows.
+func TagMessage() string { return In(i18n.Locale()).TagMessage() }
+
+// TagMessage says "Message (optional)"
+// in the language of msgs.
+func (msgs Messages) TagMessage() string {
+	return Catalog.Format(msgs.locale, "tagMessage", nil)
+}
+
+// TagMessagePlaceholder says "Leave empty for a lightweight tag"
+// in the language the app shows.
+func TagMessagePlaceholder() string { return In(i18n.Locale()).TagMessagePlaceholder() }
+
+// TagMessagePlaceholder says "Leave empty for a lightweight tag"
+// in the language of msgs.
+func (msgs Messages) TagMessagePlaceholder() string {
+	return Catalog.Format(msgs.locale, "tagMessagePlaceholder", nil)
+}
+
+// ChromeSubmodules says "Submodules"
+// in the language the app shows.
+func ChromeSubmodules() string { return In(i18n.Locale()).ChromeSubmodules() }
+
+// ChromeSubmodules says "Submodules"
+// in the language of msgs.
+func (msgs Messages) ChromeSubmodules() string {
+	return Catalog.Format(msgs.locale, "chromeSubmodules", nil)
+}
+
+// SubmoduleUninitialized says "uninitialized"
+// in the language the app shows.
+func SubmoduleUninitialized() string { return In(i18n.Locale()).SubmoduleUninitialized() }
+
+// SubmoduleUninitialized says "uninitialized"
+// in the language of msgs.
+func (msgs Messages) SubmoduleUninitialized() string {
+	return Catalog.Format(msgs.locale, "submoduleUninitialized", nil)
+}
+
+// SubmoduleModified says "modified"
+// in the language the app shows.
+func SubmoduleModified() string { return In(i18n.Locale()).SubmoduleModified() }
+
+// SubmoduleModified says "modified"
+// in the language of msgs.
+func (msgs Messages) SubmoduleModified() string {
+	return Catalog.Format(msgs.locale, "submoduleModified", nil)
+}
+
+// SubmoduleConflict says "conflict"
+// in the language the app shows.
+func SubmoduleConflict() string { return In(i18n.Locale()).SubmoduleConflict() }
+
+// SubmoduleConflict says "conflict"
+// in the language of msgs.
+func (msgs Messages) SubmoduleConflict() string {
+	return Catalog.Format(msgs.locale, "submoduleConflict", nil)
+}
+
+// SubmoduleOpen says "Open repository"
+// in the language the app shows.
+func SubmoduleOpen() string { return In(i18n.Locale()).SubmoduleOpen() }
+
+// SubmoduleOpen says "Open repository"
+// in the language of msgs.
+func (msgs Messages) SubmoduleOpen() string {
+	return Catalog.Format(msgs.locale, "submoduleOpen", nil)
+}
+
+// SubmoduleUpdateAll says "Update submodules"
+// in the language the app shows.
+func SubmoduleUpdateAll() string { return In(i18n.Locale()).SubmoduleUpdateAll() }
+
+// SubmoduleUpdateAll says "Update submodules"
+// in the language of msgs.
+func (msgs Messages) SubmoduleUpdateAll() string {
+	return Catalog.Format(msgs.locale, "submoduleUpdateAll", nil)
+}
+
+// SubmoduleUpdatedToast says "Submodules updated"
+// in the language the app shows.
+func SubmoduleUpdatedToast() string { return In(i18n.Locale()).SubmoduleUpdatedToast() }
+
+// SubmoduleUpdatedToast says "Submodules updated"
+// in the language of msgs.
+func (msgs Messages) SubmoduleUpdatedToast() string {
+	return Catalog.Format(msgs.locale, "submoduleUpdatedToast", nil)
+}
+
+// ConflictResolvedReady says "All conflicts are resolved."
+// in the language the app shows.
+func ConflictResolvedReady() string { return In(i18n.Locale()).ConflictResolvedReady() }
+
+// ConflictResolvedReady says "All conflicts are resolved."
+// in the language of msgs.
+func (msgs Messages) ConflictResolvedReady() string {
+	return Catalog.Format(msgs.locale, "conflictResolvedReady", nil)
+}
+
+// ConflictResolvedRevert says "All revert conflicts are resolved."
+// in the language the app shows.
+func ConflictResolvedRevert() string { return In(i18n.Locale()).ConflictResolvedRevert() }
+
+// ConflictResolvedRevert says "All revert conflicts are resolved."
+// in the language of msgs.
+func (msgs Messages) ConflictResolvedRevert() string {
+	return Catalog.Format(msgs.locale, "conflictResolvedRevert", nil)
+}
+
+// ConflictResolvedMerge says "All merge conflicts are resolved."
+// in the language the app shows.
+func ConflictResolvedMerge() string { return In(i18n.Locale()).ConflictResolvedMerge() }
+
+// ConflictResolvedMerge says "All merge conflicts are resolved."
+// in the language of msgs.
+func (msgs Messages) ConflictResolvedMerge() string {
+	return Catalog.Format(msgs.locale, "conflictResolvedMerge", nil)
+}
+
+// ConflictResolvedRebase says "All rebase conflicts are resolved."
+// in the language the app shows.
+func ConflictResolvedRebase() string { return In(i18n.Locale()).ConflictResolvedRebase() }
+
+// ConflictResolvedRebase says "All rebase conflicts are resolved."
+// in the language of msgs.
+func (msgs Messages) ConflictResolvedRebase() string {
+	return Catalog.Format(msgs.locale, "conflictResolvedRebase", nil)
+}
+
+// ConflictResolvedCherryPick says "All cherry-pick conflicts are resolved."
+// in the language the app shows.
+func ConflictResolvedCherryPick() string { return In(i18n.Locale()).ConflictResolvedCherryPick() }
+
+// ConflictResolvedCherryPick says "All cherry-pick conflicts are resolved."
+// in the language of msgs.
+func (msgs Messages) ConflictResolvedCherryPick() string {
+	return Catalog.Format(msgs.locale, "conflictResolvedCherryPick", nil)
+}
+
+// ErrorConflictMarkers says "This file still contains conflict markers. Remove them before marking it resolved."
+// in the language the app shows.
+func ErrorConflictMarkers() string { return In(i18n.Locale()).ErrorConflictMarkers() }
+
+// ErrorConflictMarkers says "This file still contains conflict markers. Remove them before marking it resolved."
+// in the language of msgs.
+func (msgs Messages) ErrorConflictMarkers() string {
+	return Catalog.Format(msgs.locale, "errorConflictMarkers", nil)
+}
+
+// ErrorOperationNoProgress says "No merge, rebase, cherry-pick, or revert is in progress."
+// in the language the app shows.
+func ErrorOperationNoProgress() string { return In(i18n.Locale()).ErrorOperationNoProgress() }
+
+// ErrorOperationNoProgress says "No merge, rebase, cherry-pick, or revert is in progress."
+// in the language of msgs.
+func (msgs Messages) ErrorOperationNoProgress() string {
+	return Catalog.Format(msgs.locale, "errorOperationNoProgress", nil)
+}
+
+// ErrorOperationConflicts says "Resolve the remaining conflicts before continuing."
+// in the language the app shows.
+func ErrorOperationConflicts() string { return In(i18n.Locale()).ErrorOperationConflicts() }
+
+// ErrorOperationConflicts says "Resolve the remaining conflicts before continuing."
+// in the language of msgs.
+func (msgs Messages) ErrorOperationConflicts() string {
+	return Catalog.Format(msgs.locale, "errorOperationConflicts", nil)
+}
+
+// NewTag says "New Tag"
+// in the language the app shows.
+func NewTag() string { return In(i18n.Locale()).NewTag() }
+
+// NewTag says "New Tag"
+// in the language of msgs.
+func (msgs Messages) NewTag() string {
+	return Catalog.Format(msgs.locale, "newTag", nil)
+}
+
+// ConflictUseOurs says "Use Ours"
+// in the language the app shows.
+func ConflictUseOurs() string { return In(i18n.Locale()).ConflictUseOurs() }
+
+// ConflictUseOurs says "Use Ours"
+// in the language of msgs.
+func (msgs Messages) ConflictUseOurs() string {
+	return Catalog.Format(msgs.locale, "conflictUseOurs", nil)
+}
+
+// ConflictUseTheirs says "Use Theirs"
+// in the language the app shows.
+func ConflictUseTheirs() string { return In(i18n.Locale()).ConflictUseTheirs() }
+
+// ConflictUseTheirs says "Use Theirs"
+// in the language of msgs.
+func (msgs Messages) ConflictUseTheirs() string {
+	return Catalog.Format(msgs.locale, "conflictUseTheirs", nil)
+}
+
+// DeleteUntrackedAction says "Delete File…"
+// in the language the app shows.
+func DeleteUntrackedAction() string { return In(i18n.Locale()).DeleteUntrackedAction() }
+
+// DeleteUntrackedAction says "Delete File…"
+// in the language of msgs.
+func (msgs Messages) DeleteUntrackedAction() string {
+	return Catalog.Format(msgs.locale, "deleteUntrackedAction", nil)
+}
+
+// DeleteUntrackedTitle says "Delete {name}?"
+// in the language the app shows.
+func DeleteUntrackedTitle(name string) string { return In(i18n.Locale()).DeleteUntrackedTitle(name) }
+
+// DeleteUntrackedTitle says "Delete {name}?"
+// in the language of msgs.
+func (msgs Messages) DeleteUntrackedTitle(name string) string {
+	return Catalog.Format(msgs.locale, "deleteUntrackedTitle", map[string]any{"name": name})
+}
+
+// DeleteUntrackedBody says "This untracked file is permanently deleted from the working tree."
+// in the language the app shows.
+func DeleteUntrackedBody() string { return In(i18n.Locale()).DeleteUntrackedBody() }
+
+// DeleteUntrackedBody says "This untracked file is permanently deleted from the working tree."
+// in the language of msgs.
+func (msgs Messages) DeleteUntrackedBody() string {
+	return Catalog.Format(msgs.locale, "deleteUntrackedBody", nil)
+}
+
+// DeleteUntrackedConfirm says "Delete File"
+// in the language the app shows.
+func DeleteUntrackedConfirm() string { return In(i18n.Locale()).DeleteUntrackedConfirm() }
+
+// DeleteUntrackedConfirm says "Delete File"
+// in the language of msgs.
+func (msgs Messages) DeleteUntrackedConfirm() string {
+	return Catalog.Format(msgs.locale, "deleteUntrackedConfirm", nil)
+}
+
+// DeletedUntrackedToast says "Deleted {path}"
+// in the language the app shows.
+func DeletedUntrackedToast(path string) string { return In(i18n.Locale()).DeletedUntrackedToast(path) }
+
+// DeletedUntrackedToast says "Deleted {path}"
+// in the language of msgs.
+func (msgs Messages) DeletedUntrackedToast(path string) string {
+	return Catalog.Format(msgs.locale, "deletedUntrackedToast", map[string]any{"path": path})
+}
+
+// RemoteMenuEditURL says "Edit URL…"
+// in the language the app shows.
+func RemoteMenuEditURL() string { return In(i18n.Locale()).RemoteMenuEditURL() }
+
+// RemoteMenuEditURL says "Edit URL…"
+// in the language of msgs.
+func (msgs Messages) RemoteMenuEditURL() string {
+	return Catalog.Format(msgs.locale, "remoteMenuEditURL", nil)
+}
+
+// RemoteMenuRemove says "Remove Remote…"
+// in the language the app shows.
+func RemoteMenuRemove() string { return In(i18n.Locale()).RemoteMenuRemove() }
+
+// RemoteMenuRemove says "Remove Remote…"
+// in the language of msgs.
+func (msgs Messages) RemoteMenuRemove() string {
+	return Catalog.Format(msgs.locale, "remoteMenuRemove", nil)
+}
+
+// EditRemoteTitle says "Edit URL for {remote}"
+// in the language the app shows.
+func EditRemoteTitle(remote string) string { return In(i18n.Locale()).EditRemoteTitle(remote) }
+
+// EditRemoteTitle says "Edit URL for {remote}"
+// in the language of msgs.
+func (msgs Messages) EditRemoteTitle(remote string) string {
+	return Catalog.Format(msgs.locale, "editRemoteTitle", map[string]any{"remote": remote})
+}
+
+// EditRemoteSave says "Save URL"
+// in the language the app shows.
+func EditRemoteSave() string { return In(i18n.Locale()).EditRemoteSave() }
+
+// EditRemoteSave says "Save URL"
+// in the language of msgs.
+func (msgs Messages) EditRemoteSave() string {
+	return Catalog.Format(msgs.locale, "editRemoteSave", nil)
+}
+
+// RemoteURLUpdatedToast says "Updated URL for {remote}"
+// in the language the app shows.
+func RemoteURLUpdatedToast(remote string) string {
+	return In(i18n.Locale()).RemoteURLUpdatedToast(remote)
+}
+
+// RemoteURLUpdatedToast says "Updated URL for {remote}"
+// in the language of msgs.
+func (msgs Messages) RemoteURLUpdatedToast(remote string) string {
+	return Catalog.Format(msgs.locale, "remoteURLUpdatedToast", map[string]any{"remote": remote})
+}
+
+// RemoveRemoteTitle says "Remove {remote}?"
+// in the language the app shows.
+func RemoveRemoteTitle(remote string) string { return In(i18n.Locale()).RemoveRemoteTitle(remote) }
+
+// RemoveRemoteTitle says "Remove {remote}?"
+// in the language of msgs.
+func (msgs Messages) RemoveRemoteTitle(remote string) string {
+	return Catalog.Format(msgs.locale, "removeRemoteTitle", map[string]any{"remote": remote})
+}
+
+// RemoveRemoteBody says "This removes the remote configuration and its remote-tracking branches locally. The remote repository itself is not t…"
+// in the language the app shows.
+func RemoveRemoteBody() string { return In(i18n.Locale()).RemoveRemoteBody() }
+
+// RemoveRemoteBody says "This removes the remote configuration and its remote-tracking branches locally. The remote repository itself is not t…"
+// in the language of msgs.
+func (msgs Messages) RemoveRemoteBody() string {
+	return Catalog.Format(msgs.locale, "removeRemoteBody", nil)
+}
+
+// RemoveRemoteConfirm says "Remove Remote"
+// in the language the app shows.
+func RemoveRemoteConfirm() string { return In(i18n.Locale()).RemoveRemoteConfirm() }
+
+// RemoveRemoteConfirm says "Remove Remote"
+// in the language of msgs.
+func (msgs Messages) RemoveRemoteConfirm() string {
+	return Catalog.Format(msgs.locale, "removeRemoteConfirm", nil)
+}
+
+// RemoteRemovedToast says "Removed remote {remote}"
+// in the language the app shows.
+func RemoteRemovedToast(remote string) string { return In(i18n.Locale()).RemoteRemovedToast(remote) }
+
+// RemoteRemovedToast says "Removed remote {remote}"
+// in the language of msgs.
+func (msgs Messages) RemoteRemovedToast(remote string) string {
+	return Catalog.Format(msgs.locale, "remoteRemovedToast", map[string]any{"remote": remote})
+}
+
+// RemoteBranchDelete says "Delete Remote Branch…"
+// in the language the app shows.
+func RemoteBranchDelete() string { return In(i18n.Locale()).RemoteBranchDelete() }
+
+// RemoteBranchDelete says "Delete Remote Branch…"
+// in the language of msgs.
+func (msgs Messages) RemoteBranchDelete() string {
+	return Catalog.Format(msgs.locale, "remoteBranchDelete", nil)
+}
+
+// DeleteRemoteBranchTitle says "Delete {branch}?"
+// in the language the app shows.
+func DeleteRemoteBranchTitle(branch string) string {
+	return In(i18n.Locale()).DeleteRemoteBranchTitle(branch)
+}
+
+// DeleteRemoteBranchTitle says "Delete {branch}?"
+// in the language of msgs.
+func (msgs Messages) DeleteRemoteBranchTitle(branch string) string {
+	return Catalog.Format(msgs.locale, "deleteRemoteBranchTitle", map[string]any{"branch": branch})
+}
+
+// DeleteRemoteBranchBody says "This deletes branch {branch} from remote {remote}."
+// in the language the app shows.
+func DeleteRemoteBranchBody(branch string, remote string) string {
+	return In(i18n.Locale()).DeleteRemoteBranchBody(branch, remote)
+}
+
+// DeleteRemoteBranchBody says "This deletes branch {branch} from remote {remote}."
+// in the language of msgs.
+func (msgs Messages) DeleteRemoteBranchBody(branch string, remote string) string {
+	return Catalog.Format(msgs.locale, "deleteRemoteBranchBody", map[string]any{"branch": branch, "remote": remote})
+}
+
+// DeleteRemoteBranchConfirm says "Delete Remote Branch"
+// in the language the app shows.
+func DeleteRemoteBranchConfirm() string { return In(i18n.Locale()).DeleteRemoteBranchConfirm() }
+
+// DeleteRemoteBranchConfirm says "Delete Remote Branch"
+// in the language of msgs.
+func (msgs Messages) DeleteRemoteBranchConfirm() string {
+	return Catalog.Format(msgs.locale, "deleteRemoteBranchConfirm", nil)
+}
+
+// RemoteBranchDeletedToast says "Deleted {branch}"
+// in the language the app shows.
+func RemoteBranchDeletedToast(branch string) string {
+	return In(i18n.Locale()).RemoteBranchDeletedToast(branch)
+}
+
+// RemoteBranchDeletedToast says "Deleted {branch}"
+// in the language of msgs.
+func (msgs Messages) RemoteBranchDeletedToast(branch string) string {
+	return Catalog.Format(msgs.locale, "remoteBranchDeletedToast", map[string]any{"branch": branch})
+}
+
+// DiffIgnoreWhitespace says "Ignore WS"
+// in the language the app shows.
+func DiffIgnoreWhitespace() string { return In(i18n.Locale()).DiffIgnoreWhitespace() }
+
+// DiffIgnoreWhitespace says "Ignore WS"
+// in the language of msgs.
+func (msgs Messages) DiffIgnoreWhitespace() string {
+	return Catalog.Format(msgs.locale, "diffIgnoreWhitespace", nil)
+}
+
+// DiffIgnoreWhitespaceHint says "Ignore whitespace-only changes (-w). Hunk staging is disabled while on."
+// in the language the app shows.
+func DiffIgnoreWhitespaceHint() string { return In(i18n.Locale()).DiffIgnoreWhitespaceHint() }
+
+// DiffIgnoreWhitespaceHint says "Ignore whitespace-only changes (-w). Hunk staging is disabled while on."
+// in the language of msgs.
+func (msgs Messages) DiffIgnoreWhitespaceHint() string {
+	return Catalog.Format(msgs.locale, "diffIgnoreWhitespaceHint", nil)
+}
+
+// ErrorDiffIgnoreWhitespace says "Ignoring whitespace (-w); turn it off to stage or unstage hunks."
+// in the language the app shows.
+func ErrorDiffIgnoreWhitespace() string { return In(i18n.Locale()).ErrorDiffIgnoreWhitespace() }
+
+// ErrorDiffIgnoreWhitespace says "Ignoring whitespace (-w); turn it off to stage or unstage hunks."
+// in the language of msgs.
+func (msgs Messages) ErrorDiffIgnoreWhitespace() string {
+	return Catalog.Format(msgs.locale, "errorDiffIgnoreWhitespace", nil)
+}
+
+// BlameAction says "Blame…"
+// in the language the app shows.
+func BlameAction() string { return In(i18n.Locale()).BlameAction() }
+
+// BlameAction says "Blame…"
+// in the language of msgs.
+func (msgs Messages) BlameAction() string {
+	return Catalog.Format(msgs.locale, "blameAction", nil)
+}
+
+// BlameTitle says "Blame: {path}"
+// in the language the app shows.
+func BlameTitle(path string) string { return In(i18n.Locale()).BlameTitle(path) }
+
+// BlameTitle says "Blame: {path}"
+// in the language of msgs.
+func (msgs Messages) BlameTitle(path string) string {
+	return Catalog.Format(msgs.locale, "blameTitle", map[string]any{"path": path})
+}
+
+// BlameLoading says "Loading blame…"
+// in the language the app shows.
+func BlameLoading() string { return In(i18n.Locale()).BlameLoading() }
+
+// BlameLoading says "Loading blame…"
+// in the language of msgs.
+func (msgs Messages) BlameLoading() string {
+	return Catalog.Format(msgs.locale, "blameLoading", nil)
+}
+
+// BlameEmpty says "No blame lines."
+// in the language the app shows.
+func BlameEmpty() string { return In(i18n.Locale()).BlameEmpty() }
+
+// BlameEmpty says "No blame lines."
+// in the language of msgs.
+func (msgs Messages) BlameEmpty() string {
+	return Catalog.Format(msgs.locale, "blameEmpty", nil)
+}
+
+// ErrorBlameTooLarge says "This file's blame output is too large to display."
+// in the language the app shows.
+func ErrorBlameTooLarge() string { return In(i18n.Locale()).ErrorBlameTooLarge() }
+
+// ErrorBlameTooLarge says "This file's blame output is too large to display."
+// in the language of msgs.
+func (msgs Messages) ErrorBlameTooLarge() string {
+	return Catalog.Format(msgs.locale, "errorBlameTooLarge", nil)
+}
+
+// FileHistoryAction says "File History"
+// in the language the app shows.
+func FileHistoryAction() string { return In(i18n.Locale()).FileHistoryAction() }
+
+// FileHistoryAction says "File History"
+// in the language of msgs.
+func (msgs Messages) FileHistoryAction() string {
+	return Catalog.Format(msgs.locale, "fileHistoryAction", nil)
+}
+
+// InteractiveRebaseTitle says "Interactive Rebase"
+// in the language the app shows.
+func InteractiveRebaseTitle() string { return In(i18n.Locale()).InteractiveRebaseTitle() }
+
+// InteractiveRebaseTitle says "Interactive Rebase"
+// in the language of msgs.
+func (msgs Messages) InteractiveRebaseTitle() string {
+	return Catalog.Format(msgs.locale, "interactiveRebaseTitle", nil)
+}
+
+// InteractiveRebaseBody says "Replay commits after {base}. Click an action to cycle pick / squash / fixup / drop."
+// in the language the app shows.
+func InteractiveRebaseBody(base string) string { return In(i18n.Locale()).InteractiveRebaseBody(base) }
+
+// InteractiveRebaseBody says "Replay commits after {base}. Click an action to cycle pick / squash / fixup / drop."
+// in the language of msgs.
+func (msgs Messages) InteractiveRebaseBody(base string) string {
+	return Catalog.Format(msgs.locale, "interactiveRebaseBody", map[string]any{"base": base})
+}
+
+// InteractiveRebaseEmpty says "No commits between the selected base and HEAD."
+// in the language the app shows.
+func InteractiveRebaseEmpty() string { return In(i18n.Locale()).InteractiveRebaseEmpty() }
+
+// InteractiveRebaseEmpty says "No commits between the selected base and HEAD."
+// in the language of msgs.
+func (msgs Messages) InteractiveRebaseEmpty() string {
+	return Catalog.Format(msgs.locale, "interactiveRebaseEmpty", nil)
+}
+
+// InteractiveRebaseRun says "Start Rebase"
+// in the language the app shows.
+func InteractiveRebaseRun() string { return In(i18n.Locale()).InteractiveRebaseRun() }
+
+// InteractiveRebaseRun says "Start Rebase"
+// in the language of msgs.
+func (msgs Messages) InteractiveRebaseRun() string {
+	return Catalog.Format(msgs.locale, "interactiveRebaseRun", nil)
+}
+
+// RebaseCompleteToast says "Rebase complete"
+// in the language the app shows.
+func RebaseCompleteToast() string { return In(i18n.Locale()).RebaseCompleteToast() }
+
+// RebaseCompleteToast says "Rebase complete"
+// in the language of msgs.
+func (msgs Messages) RebaseCompleteToast() string {
+	return Catalog.Format(msgs.locale, "rebaseCompleteToast", nil)
 }

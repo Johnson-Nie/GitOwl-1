@@ -570,6 +570,7 @@
   "menuView": "显示",
   "menuRepository": "仓库",
   "discardAction": "丢弃未暂存的修改…",
+  "discardAll": "全部丢弃",
   "discardTitle": "丢弃 {name} 未暂存的修改？",
   "discardFile": "文件",
   "discardBody": "文件会恢复为已暂存的版本（没有暂存内容时即上次提交的版本），未暂存的编辑会丢失。",

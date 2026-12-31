@@ -129,6 +129,22 @@ func (u *UI) chromeBulkButton(c *ui.Context, tk kitTokens, unstage bool) {
 	}
 }
 
+// chromeDiscardAllButton discards every tracked unstaged file without a
+// confirmation, matching the bulk button's inert-while-busy behavior.
+func (u *UI) chromeDiscardAllButton(c *ui.Context, tk kitTokens) {
+	label := u.t("discardAll")
+	tip := u.t("discardUndo")
+	off := u.writing() || len(u.snap.Unstaged) == 0
+	b := kitPillButton(c, label, tk, false).Tooltip(tip).Description(tip)
+	if off {
+		b.Opacity(.45)
+	}
+	u.chromeMarkFocus(b)
+	if b.Clicked() && !off {
+		u.discardUnstaged()
+	}
+}
+
 func (u *UI) chromeSkipped(c *ui.Context, tk kitTokens) {
 	n := len(u.wt.skipped)
 	if n == 0 {
@@ -254,6 +270,7 @@ func (u *UI) chromeAreaHeader(c *ui.Context, tk kitTokens, r changeRow) {
 			u.chromeBulkButton(c, tk, true)
 		case workflow.Unstaged:
 			u.chromeBulkButton(c, tk, false)
+			u.chromeDiscardAllButton(c, tk)
 		case workflow.Untracked:
 			if len(areaChanges(u.snap, workflow.Unstaged)) == 0 {
 				u.chromeBulkButton(c, tk, false)
