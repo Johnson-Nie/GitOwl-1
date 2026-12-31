@@ -1,8 +1,7 @@
-# .github/workflows/release.yml
+# .github/workflows/main.yml
 # Builds GitOwl for macOS and attaches the .dmg to a GitHub Release.
-# Runs ONLY when a tag matching v* is pushed, e.g.:
-#   git tag v1.0.0 && git push origin v1.0.0
-# A plain push to main does nothing.
+# Defaults to ubuntu-24.04 cross-compilation via ShintoKosei/apple-cross-action,
+# with macos-latest preserved as a fallback (select builder: macos on dispatch).
 name: Release
 
 on:
@@ -15,6 +14,15 @@ on:
       - 'go.mod'
       - 'go.sum'
   workflow_dispatch:
+    inputs:
+      builder:
+        description: 'Build runner for macOS release (linux or macos fallback)'
+        required: false
+        type: choice
+        options:
+          - linux
+          - macos
+        default: linux
 
 permissions:
   contents: write
@@ -26,7 +34,7 @@ concurrency:
 jobs:
   warm-cache:
     if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/')
-    runs-on: macos-latest # Apple Silicon runner
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -43,9 +51,72 @@ jobs:
           go mod download
           go tool mygo version >/dev/null 2>&1 || true
 
+  build-linux:
+    if: startsWith(github.ref, 'refs/tags/v') && (github.event.inputs.builder == '' || github.event.inputs.builder == 'linux')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Setup Apple cross-compile toolchain
+        uses: ShintoKosei/apple-cross-action@main
+        with:
+          accept-apple-sdk-license: 'true'
+          install-codesign-shim: 'true'
+          install-swift: 'false'
+
+      - name: Ensure version matches tag
+        id: ver
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          tag = os.environ["GITHUB_REF_NAME"].removeprefix("v")
+          with open("mygo.json") as f:
+              data = json.load(f)
+          if data.get("version") != tag:
+              data["version"] = tag
+              with open("mygo.json", "w") as f:
+                  json.dump(data, f, indent=2)
+                  f.write("\n")
+              print("updated version =", tag)
+          else:
+              print("version already =", tag)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"version={tag}\n")
+          EOF
+
+      - name: Build macOS app on Linux (darwin/arm64)
+        env:
+          GITOWL_ARCH: arm64
+        run: ./scripts/build-macos.sh
+
+      - name: Package GitOwl.app into DMG (apple-cross-action)
+        uses: ShintoKosei/apple-cross-action@main
+        with:
+          skip-sdk: 'true'
+          app-name: 'GitOwl'
+          bundle-id: 'dev.gitowl.app'
+          version: ${{ steps.ver.outputs.version }}
+          app-bundle: dist/darwin-arm64/GitOwl.app
+          build-dmg: 'true'
+          output-dir: dist-dmg-arm64
+
+      - name: Create Release with .dmg
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist-dmg-arm64/*.dmg
+          generate_release_notes: true
+
   build-macos:
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: macos-latest # Apple Silicon runner
+    if: startsWith(github.ref, 'refs/tags/v') && github.event.inputs.builder == 'macos'
+    runs-on: macos-latest # Apple Silicon fallback runner
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -57,9 +128,6 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      # Stamp the tag version (v1.2.3 -> 1.2.3) into mygo.json if it doesn't
-      # already match, so the .dmg is named "GitOwl 1.2.3 arm64.dmg".
-      # Only affects the runner's checkout, not the committed file.
       - name: Ensure version matches tag
         run: |
           python3 - <<'EOF'
@@ -77,23 +145,13 @@ jobs:
               print("version already =", tag)
           EOF
 
-      # Existing build script: go tool mygo generate + mygo build,
-      # output goes to dist/darwin-arm64/ (GitOwl.app + .dmg).
-      # Ad-hoc signed, not notarized, same as a local build.
       - name: Build macOS app + dmg
         env:
           GITOWL_ARCH: arm64
         run: ./scripts/build-macos.sh
 
-      # Creates the Release for this tag (if missing) and uploads the .dmg.
-      # Release notes are auto-generated from merged PRs / commits.
       - name: Create Release with .dmg
         uses: softprops/action-gh-release@v2
         with:
           files: dist/darwin-arm64/*.dmg
           generate_release_notes: true
-
-      # Optional: gate releases on the test suite. It takes ~14 min
-      # headless (see README), so it is off by default.
-      # - name: Test
-      #   run: go test ./... -timeout 30m
