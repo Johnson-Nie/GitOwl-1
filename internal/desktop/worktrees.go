@@ -233,6 +233,9 @@ func (u *UI) removeWorktree() {
 	u.background(func() func() {
 		list, err := repo.RemoveWorktree(context.Background(), path)
 		return func() {
+			if err == nil {
+				u.term.closeWorktree(path)
+			}
 			if repo != u.repo {
 				return
 			}
@@ -284,6 +287,9 @@ func (u *UI) prune() {
 	u.background(func() func() {
 		pruned, list, err := repo.Prune(context.Background())
 		return func() {
+			for _, w := range pruned {
+				u.term.closeWorktree(w.Path)
+			}
 			if repo != u.repo {
 				return
 			}
