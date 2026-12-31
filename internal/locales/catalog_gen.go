@@ -5801,6 +5801,26 @@ func (msgs Messages) MenuViewDiff() string {
 	return Catalog.Format(msgs.locale, "menuViewDiff", nil)
 }
 
+// MenuCopyPath says "Copy Relative Path"
+// in the language the app shows.
+func MenuCopyPath() string { return In(i18n.Locale()).MenuCopyPath() }
+
+// MenuCopyPath says "Copy Relative Path"
+// in the language of msgs.
+func (msgs Messages) MenuCopyPath() string {
+	return Catalog.Format(msgs.locale, "menuCopyPath", nil)
+}
+
+// MenuCopyName says "Copy File Name"
+// in the language the app shows.
+func MenuCopyName() string { return In(i18n.Locale()).MenuCopyName() }
+
+// MenuCopyName says "Copy File Name"
+// in the language of msgs.
+func (msgs Messages) MenuCopyName() string {
+	return Catalog.Format(msgs.locale, "menuCopyName", nil)
+}
+
 // DiscardAction says "Discard Unstaged Changes…"
 // in the language the app shows.
 func DiscardAction() string { return In(i18n.Locale()).DiscardAction() }
