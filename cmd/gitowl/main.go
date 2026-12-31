@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/plugins/updater"
 	"github.com/egoist/mygo/ui"
 
 	"gitowl/internal/ai"
@@ -26,6 +27,7 @@ import (
 
 func main() {
 	mygo.App.SetName("GitOwl")
+	mygo.Use(updater.Plugin)
 	if !mygo.App.RequestSingleInstanceLock() {
 		return
 	}
@@ -140,7 +142,6 @@ func main() {
 		win.OnFocus(u.Refresh)
 		win.Show()
 		win.Focus()
-		u.CheckForUpdates()
 		if path := startPath(os.Args[1:]); path != "" {
 			u.OpenPath(path)
 		}
@@ -192,7 +193,7 @@ func installMenus(u *desktop.UI) {
 		return it
 	}
 	mygo.App.SetMenu(mygo.NewMenu([]*mygo.MenuItem{
-		{Role: mygo.RoleAppMenu, Submenu: []*mygo.MenuItem{about, mygo.Separator(), settings, mygo.Separator(), quit}},
+		{Role: mygo.RoleAppMenu, Submenu: []*mygo.MenuItem{about, updater.MenuItem(), mygo.Separator(), settings, mygo.Separator(), quit}},
 		{Label: u.T("menuFile"), Submenu: []*mygo.MenuItem{
 			item(desktop.ActionOpen), item(desktop.ActionRecent), mygo.Separator(),
 			item(desktop.ActionClose), {Role: mygo.RoleClose},

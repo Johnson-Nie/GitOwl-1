@@ -95,6 +95,7 @@ jobs:
       - name: Build macOS app on Linux (darwin/arm64)
         env:
           GITOWL_ARCH: arm64
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: ./scripts/build-macos.sh
 
       - name: Package GitOwl.app into DMG (apple-cross-action)
@@ -108,10 +109,14 @@ jobs:
           build-dmg: 'true'
           output-dir: dist-dmg-arm64
 
-      - name: Create Release with .dmg
+      - name: Create Release with .dmg and updater assets
         uses: softprops/action-gh-release@v2
         with:
-          files: dist-dmg-arm64/*.dmg
+          files: |
+            dist-dmg-arm64/*.dmg
+            dist/darwin-arm64/*.tar.gz
+            dist/darwin-arm64/update-darwin-arm64.json
+            dist/darwin-arm64/*.delta
           generate_release_notes: true
 
   build-macos:
@@ -148,10 +153,15 @@ jobs:
       - name: Build macOS app + dmg
         env:
           GITOWL_ARCH: arm64
+          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: ./scripts/build-macos.sh
 
-      - name: Create Release with .dmg
+      - name: Create Release with .dmg and updater assets
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/darwin-arm64/*.dmg
+          files: |
+            dist/darwin-arm64/*.dmg
+            dist/darwin-arm64/*.tar.gz
+            dist/darwin-arm64/update-darwin-arm64.json
+            dist/darwin-arm64/*.delta
           generate_release_notes: true
