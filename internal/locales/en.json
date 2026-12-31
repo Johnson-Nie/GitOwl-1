@@ -577,6 +577,7 @@
   "menuFile": "File",
   "menuView": "View",
   "menuRepository": "Repository",
+  "menuViewDiff": "View Diff",
   "discardAction": "Discard Unstaged Changes…",
   "discardAll": "Discard All",
   "discardTitle": "Discard unstaged changes to {name}?",

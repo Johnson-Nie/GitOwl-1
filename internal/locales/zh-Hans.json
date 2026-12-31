@@ -569,6 +569,7 @@
   "menuFile": "文件",
   "menuView": "显示",
   "menuRepository": "仓库",
+  "menuViewDiff": "查看差异",
   "discardAction": "丢弃未暂存的修改…",
   "discardAll": "全部丢弃",
   "discardTitle": "丢弃 {name} 未暂存的修改？",

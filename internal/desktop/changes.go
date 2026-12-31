@@ -807,6 +807,11 @@ func (u *UI) changeItems(m *ui.Menu, ch workflow.Change) {
 	if u.opts.Launch != nil {
 		u.fileItems(m, ch.Path, missingInWorktree(ch))
 	}
+	if m.Item(u.t("menuViewDiff")).Chosen() {
+		if i, ok := u.wt.row(changeKey{area: ch.Area, path: ch.Path}); ok {
+			u.selectRow(i)
+		}
+	}
 	switch ch.Area {
 	case workflow.Unstaged:
 		if u.opts.Launch != nil {

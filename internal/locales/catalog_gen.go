@@ -5791,6 +5791,16 @@ func (msgs Messages) MenuRepository() string {
 	return Catalog.Format(msgs.locale, "menuRepository", nil)
 }
 
+// MenuViewDiff says "View Diff"
+// in the language the app shows.
+func MenuViewDiff() string { return In(i18n.Locale()).MenuViewDiff() }
+
+// MenuViewDiff says "View Diff"
+// in the language of msgs.
+func (msgs Messages) MenuViewDiff() string {
+	return Catalog.Format(msgs.locale, "menuViewDiff", nil)
+}
+
 // DiscardAction says "Discard Unstaged Changes…"
 // in the language the app shows.
 func DiscardAction() string { return In(i18n.Locale()).DiscardAction() }
