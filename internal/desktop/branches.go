@@ -207,6 +207,7 @@ func (u *UI) deleteBranchWithWorktree(name, worktreePath string) {
 		}
 		snap, b, derr := repo.DeleteBranch(context.Background(), name)
 		return func() {
+			u.term.closeWorktree(worktreePath)
 			if repo != u.repo {
 				return
 			}

@@ -277,6 +277,46 @@ func TestChromeTerminalShutdownClosesEveryTerminal(t *testing.T) {
 	}
 }
 
+func TestChromeTerminalRemoveWorktreeEndsItsTerminals(t *testing.T) {
+	h, main := chromeRepo(t, 1280, 800)
+	log := &terminalLog{}
+	h.u.term.start = log.start
+	h.click("Terminal") // main
+
+	base, _ := filepath.EvalSymlinks(t.TempDir())
+	linked := filepath.Join(base, "linked")
+	h.Git(main, "worktree", "add", "-q", "-b", "side", linked)
+	h.open(linked)
+	h.u.lastActionAt = time.Time{}
+	h.key(ui.Cmd, ui.KeyT) // linked
+	if len(log.made) != 2 || log.made[1].dir != linked {
+		t.Fatalf("linked worktree sessions: %+v", log.made)
+	}
+
+	h.open(main)
+	found := false
+	for _, w := range h.u.trees.list {
+		if w.Path == linked {
+			h.u.trees.removing = w
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("linked worktree not listed: %+v", h.u.trees.list)
+	}
+	h.u.removeWorktree()
+	h.tt.Frame()
+	if !log.made[1].closed || log.made[0].closed {
+		t.Fatalf("after removing the worktree: closed main %v linked %v", log.made[0].closed, log.made[1].closed)
+	}
+	if h.u.term.groupFor(linked) != nil {
+		t.Fatal("the removed worktree's terminal group is still there")
+	}
+	if !h.u.term.open || h.u.term.activeSession() != log.made[0] {
+		t.Fatalf("main terminal after removing linked: open %v", h.u.term.open)
+	}
+}
+
 func TestChromeTerminalFocusOnContentMakesTabMostRecentlyActive(t *testing.T) {
 	h, dirA := chromeRepo(t, 1280, 800)
 	log := &terminalLog{}
