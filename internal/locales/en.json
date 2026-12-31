@@ -813,6 +813,7 @@
   "terminalTabClose": "Close terminal {number}",
   "terminalNew": "New terminal",
   "terminalHide": "Hide terminal",
+  "terminalEmpty": "No terminal in this worktree.",
   "navCollapse": "Collapse navigation",
   "navExpand": "Expand navigation",
   "editInGitOwl": "Edit in GitOwl",
