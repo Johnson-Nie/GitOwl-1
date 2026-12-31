@@ -780,6 +780,17 @@ func (u *UI) conflictPane(c *ui.Context, tk kitTokens, p *diffPane) {
 // changeItems are the actions on a working tree change, in its context
 // menu and the diff's … menu.
 func (u *UI) changeItems(m *ui.Menu, ch workflow.Change) {
+	busy := u.writing() || u.indexBusy()
+	if ch.Area != workflow.Staged {
+		if m.Item(u.t("stageAction")).Disabled(busy || !ch.Stageable()).Chosen() {
+			u.toggleStaged(ch)
+		}
+	} else {
+		if m.Item(u.t("unstageAction")).Disabled(busy).Chosen() {
+			u.toggleStaged(ch)
+		}
+	}
+	m.Separator()
 	if !missingInWorktree(ch) {
 		if m.Item(u.t("editInGitOwl")).Chosen() {
 			u.openEditorFile(ch.Path)
